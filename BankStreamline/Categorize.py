@@ -15,7 +15,7 @@ def make_categories(df):
         .when(pl.col('description').str.contains('LITTLE CAESARS|MCDON|WENDY|APPLEBEES|PERCY|TASTES ON THE FLY')).then(pl.lit('food'))
         .when(pl.col('description').str.contains('EL SUR|BAREFOOT BISTRO|YAMATO|SMOOTHIE|CREAMERY|BURGER KING')).then(pl.lit('food'))
         .when(pl.col('description').str.contains('DOLLAR GENERAL|DOLLAR TREE|FLYING BURGER|WWW.HOMECHEF.IL')).then(pl.lit('food'))
-        .when(pl.col('description').str.contains('MAGIC MOUNTAIN FOOD|DENNY\'S|THE JUICE')).then(pl.lit('food'))
+        .when(pl.col('description').str.contains('MAGIC MOUNTAIN FOOD|DENNY\'S|THE JUICE|WILD ELM')).then(pl.lit('food'))
         .when(pl.col('description').str.contains('DOMINO.S|POPEYES|COCA COLA|LA VILLA MEXICAN|PJ\'S COFFEE')).then(pl.lit('food'))
         .when(pl.col('description').str.contains('CRCKR BRRL|OFF THE RAIL CAFE|HOUSE-WYLIE|SWOLE FOOD|FERNANDOS MEXICAN GRILL')).then(pl.lit('food'))
         .when(pl.col('description').str.contains('DC FUDDRUCKERS|THE BLACK CAT CAFE|RHEA LANA|TIMBERLAND MEAT')).then(pl.lit('food'))
@@ -28,7 +28,7 @@ def make_categories(df):
         .when(pl.col('description').str.contains('BLINK.COM')).then(pl.lit('subscriptions'))
                     # ======================= wmt =======================
         .when(pl.col('description').str.contains('WM SUPER|Wal-Mart|WAL-MART|BROOKSHIRES|BROULIM|ALBERTSONS')).then(pl.lit('wmt'))
-        .when(pl.col('description').str.contains('WALGR|SMITHS|COSTCO')).then(pl.lit('wmt'))
+        .when(pl.col('description').str.contains('WALGR|SMITHS|COSTCO|SILLY GOOSE CHILD')).then(pl.lit('wmt'))
         .when(pl.col('description').str.contains('Walmart|WALMART') &
             ~(pl.col('description').str.contains('MURPHY'))).then(pl.lit('wmt'))
                     # ======================= gas =======================
@@ -45,7 +45,7 @@ def make_categories(df):
         .when(pl.col('description').str.contains('T J MAXX|OLD NAVY|SHEIN|REAL DEALS|SALLY BEAUTY|REXBURG DI')).then(pl.lit('shopping'))
         .when(pl.col('description').str.contains('LDS DIST ONLINE STORE|DC ULTA|DC H&amp|SEPHORA.COM|SALONCENTRIC')).then(pl.lit('shopping'))
         .when(pl.col('description').str.contains('American Eagle|SPORTSMANS WAREHOUSE|ZOE FRYE HAIR|OLDNAVY')).then(pl.lit('shopping'))
-        .when(pl.col('description').str.contains('5230 EL DORADO|SP TASIA|TARGET|VICTORIA\'S SECRET')).then(pl.lit('shopping'))
+        .when(pl.col('description').str.contains('5230 EL DORADO|SP TASIA|TARGET|VICTORIA\'S SECRET|RUNNING WAREHOUSE')).then(pl.lit('shopping'))
                     # ======================= amazon =======================
         .when(pl.col('description').str.contains('AMZN|AMAZON|Amazon.com|temu.com|eBay') & 
             ~pl.col('description').str.contains('AMAZON PRIME')).then(pl.lit('amazon'))
